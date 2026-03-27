@@ -1,0 +1,203 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        11/05/2021  07:48:59  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\main.obj, .\Objects\MATRIXLED.obj, .\Objects\Delay.obj TO .
+>> \Objects\proj PRINT (.\Listings\proj.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\main.obj (MAIN)
+  .\Objects\MATRIXLED.obj (MATRIXLED)
+  .\Objects\Delay.obj (DELAY)
+
+
+LINK MAP OF MODULE:  .\Objects\proj (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0005H     UNIT         _DATA_GROUP_
+            IDATA   000DH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     002DH     UNIT         ?PR?__74HC595_WRITEBYTE?MATRIXLED
+            CODE    0030H     0022H     UNIT         ?PR?_MATRIXLED_SHOW?MATRIXLED
+            CODE    0052H     001EH     UNIT         ?PR?MAIN?MAIN
+            CODE    0070H     0018H     UNIT         ?PR?_DELAY?DELAY
+            CODE    0088H     000CH     UNIT         ?C_C51STARTUP
+            CODE    0094H     0005H     UNIT         ?PR?MATRIXLED_INIT?MATRIXLED
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\proj (?C_STARTUP)
+
+
+SEGMENT                                     DATA_GROUP 
+  +--> CALLED SEGMENT                     START    LENGTH
+---------------------------------------------------------
+?C_C51STARTUP                             -----    -----
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN                             0008H    0001H
+  +--> ?PR?MATRIXLED_INIT?MATRIXLED
+  +--> ?PR?_MATRIXLED_SHOW?MATRIXLED
+
+?PR?_MATRIXLED_SHOW?MATRIXLED             0009H    0002H
+  +--> ?PR?__74HC595_WRITEBYTE?MATRIXLED
+  +--> ?PR?_DELAY?DELAY
+
+?PR?_DELAY?DELAY                          000BH    0002H
+
+
+
+BL51 BANKED LINKER/LOCATER V6.22                                                      11/05/2021  07:48:59  PAGE 2
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\proj (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:0088H         SEGMENT       ?C_C51STARTUP
+  I:000DH         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:008BH         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:0088H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:0088H         LINE#         133
+  C:008AH         LINE#         134
+  C:008BH         LINE#         135
+  C:008CH         LINE#         136
+  C:008EH         LINE#         185
+  C:0091H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:0052H         PUBLIC        main
+  -------         PROC          MAIN
+  -------         DO            
+  D:0008H         SYMBOL        j
+  -------         ENDDO         
+  C:0052H         LINE#         5
+  C:0052H         LINE#         6
+  C:0052H         LINE#         7
+  C:0055H         LINE#         8
+  C:0055H         LINE#         9
+  C:0055H         LINE#         11
+  C:0058H         LINE#         12
+  C:0058H         LINE#         13
+  C:0062H         LINE#         14
+  C:006BH         LINE#         15
+  C:006EH         LINE#         16
+BL51 BANKED LINKER/LOCATER V6.22                                                      11/05/2021  07:48:59  PAGE 3
+
+
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        MATRIXLED
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  C:0003H         PUBLIC        __74HC595_WriteByte
+  D:00B0H         PUBLIC        P3
+  C:0094H         PUBLIC        MatrixLED_Init
+  C:0030H         PUBLIC        _MatrixLED_Show
+  B:00B0H.5       PUBLIC        PCK
+  B:00B0H.6       PUBLIC        SCK
+  B:00B0H.4       PUBLIC        SER
+  -------         PROC          __74HC595_WRITEBYTE
+  D:0005H         SYMBOL        Byte
+  -------         DO            
+  D:0003H         SYMBOL        i
+  -------         ENDDO         
+  C:0003H         LINE#         7
+  C:0005H         LINE#         8
+  C:0005H         LINE#         10
+  C:0007H         LINE#         11
+  C:0007H         LINE#         12
+  C:0023H         LINE#         13
+  C:0025H         LINE#         14
+  C:0027H         LINE#         15
+  C:002BH         LINE#         16
+  C:002DH         LINE#         17
+  C:002FH         LINE#         19
+  -------         ENDPROC       __74HC595_WRITEBYTE
+  -------         PROC          MATRIXLED_INIT
+  C:0094H         LINE#         20
+  C:0094H         LINE#         21
+  C:0094H         LINE#         22
+  C:0096H         LINE#         23
+  C:0098H         LINE#         24
+  -------         ENDPROC       MATRIXLED_INIT
+  -------         PROC          _MATRIXLED_SHOW
+  D:0007H         SYMBOL        Byte
+  D:0009H         SYMBOL        Column
+  C:0030H         LINE#         30
+  C:0034H         LINE#         31
+  C:0034H         LINE#         32
+  C:0037H         LINE#         33
+  C:0047H         LINE#         34
+  C:004EH         LINE#         35
+  C:0051H         LINE#         36
+  -------         ENDPROC       _MATRIXLED_SHOW
+  -------         ENDMOD        MATRIXLED
+
+  -------         MODULE        DELAY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:0070H         PUBLIC        _Delay
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        x
+  -------         DO            
+  D:000BH         SYMBOL        i
+BL51 BANKED LINKER/LOCATER V6.22                                                      11/05/2021  07:48:59  PAGE 4
+
+
+  D:000CH         SYMBOL        j
+  -------         ENDDO         
+  C:0070H         LINE#         1
+  C:0070H         LINE#         2
+  C:0070H         LINE#         3
+  C:0074H         LINE#         4
+  C:0074H         LINE#         7
+  C:0077H         LINE#         8
+  C:007AH         LINE#         10
+  C:007AH         LINE#         11
+  C:007DH         LINE#         12
+  C:0080H         LINE#         13
+  C:0085H         LINE#         14
+  C:0087H         LINE#         16
+  -------         ENDPROC       _DELAY
+  -------         ENDMOD        DELAY
+
+Program Size: data=14.0 xdata=0 code=153
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

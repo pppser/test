@@ -1,0 +1,6 @@
+".\Objects\STARTUP.obj",
+".\Objects\main.obj",
+".\Objects\MATRIXLED.obj",
+".\Objects\Delay.obj" 
+TO ".\Objects\proj" 
+PRINT(".\Listings\proj.m51") RAMSIZE(256) 

@@ -1,0 +1,60 @@
+C51 COMPILER V9.54   MATRIXLED                                                             11/05/2021 07:48:59 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MATRIXLED
+OBJECT MODULE PLACED IN .\Objects\MATRIXLED.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE MATRIXLED.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\MATRIXLED.lst) TABS(2) OBJECT(.\Objects\MATRIXLED.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "Delay.h"
+   3          sbit PCK=P3^5;
+   4          sbit SCK=P3^6;
+   5          sbit SER=P3^4;
+   6          
+   7          void _74HC595_WriteByte(unsigned char Byte)
+   8          {
+   9   1        unsigned char i;
+  10   1        for(i=0;i<8;i++)
+  11   1        {
+  12   2          SER=Byte&(0x80>>i);
+  13   2          SCK=1;
+  14   2          SCK=0;
+  15   2        }
+  16   1        PCK=1;
+  17   1        PCK=0;
+  18   1        
+  19   1      }
+  20          void MatrixLED_Init()
+  21          {
+  22   1        PCK=0;
+  23   1        SCK=0;
+  24   1      }
+  25          /**
+  26            * @brief LED显示数据
+  27            * @param Byte：一列里显示什么
+  28            * @param Column：在哪一列显示
+  29            */
+  30          void MatrixLED_Show(unsigned char Byte,Column)
+  31          {
+  32   1        _74HC595_WriteByte(Byte);
+  33   1        P0=~(0x80>>Column);
+  34   1        Delay(1);
+  35   1        P0=0xFF;
+  36   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     84    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

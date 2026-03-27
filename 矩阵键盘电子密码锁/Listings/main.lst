@@ -1,0 +1,79 @@
+C51 COMPILER V9.54   MAIN                                                                  10/23/2021 13:23:52 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main
+                    -.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include "LCD1602.H"
+   2          #include <REGX52.H>
+   3          #include "Delay.h"
+   4          #include "MatrixKey.h"
+   5          unsigned int cout;
+   6          unsigned int  KeyNum;
+   7          unsigned int Password;
+   8          void main()
+   9          {
+  10   1        
+  11   1      
+  12   1        LCD_Init();
+  13   1        while(1)
+  14   1        {
+  15   2          KeyNum=MatrixKey();
+  16   2          
+  17   2          if(KeyNum)
+  18   2          {
+  19   3            if(KeyNum<10)
+  20   3            {
+  21   4              
+  22   4              if(cout<4)
+  23   4              {
+  24   5                Password*=10;
+  25   5                Password+=KeyNum;
+  26   5                cout++;
+  27   5              }
+  28   4              LCD_ShowNum(2,1,Password,4);
+  29   4            }
+  30   3            if(KeyNum==10)
+  31   3            {
+  32   4              if(Password==1234)
+  33   4              {
+  34   5                LCD_ShowString(1,14,"OkK");
+  35   5                Password=0;
+  36   5                cout=0;
+  37   5              }
+  38   4              else
+  39   4              {
+  40   5                LCD_ShowString(1,14,"ERR");
+  41   5                Password=0;
+  42   5                cout=0;
+  43   5              }
+  44   4            }
+  45   3            if(KeyNum==11)
+  46   3            {
+  47   4              Password=0;
+  48   4              cout=0;
+  49   4            }
+  50   3          }
+  51   2          
+  52   2        }
+  53   1      }
+
+C51 COMPILER V9.54   MAIN                                                                  10/23/2021 13:23:52 PAGE 2   
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    158    ----
+   CONSTANT SIZE    =      8    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      6    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

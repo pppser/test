@@ -1,0 +1,43 @@
+C51 COMPILER V9.54   MAIN                                                                  11/05/2021 07:47:17 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main
+                    -.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "Delay.h"
+   3          #include "MATRIXLED.H"
+*** WARNING C315 IN LINE 7 OF MATRIXLED.H: unknown #directive 'endef'
+   4          
+   5          void main ()
+   6          {
+   7   1        MatrixLED_Init();
+   8   1        while(1)
+   9   1        {
+  10   2          unsigned char j;
+  11   2          for(j=0;j<=8;++j)
+  12   2          {
+  13   3            MatrixLED_Show(0xAA,j);
+  14   3          }
+  15   2          j=0;
+  16   2        }
+  17   1      }
+*** WARNING C316 IN LINE 17 OF main.c: unterminated conditionals
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     30    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       1
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  2 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,117 @@
+C51 COMPILER V9.54   MAIN                                                                  12/24/2021 22:20:47 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main
+                    -.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <reg52.h>
+   2          #include <intrins.h>
+   3          #include "LCD1602.h"
+   4          #include "DElay.h"
+   5          #include "TIMER.h"
+   6          #include "MOVE.h"
+   7          
+   8          #define uchar unsigned char 
+   9          sbit P2_0 = P2^0;
+  10          sbit P2_1 = P2^1;
+  11          sbit P2_2 = P2^2;
+  12          sbit P2_3 = P2^3;
+  13          
+  14          sbit ENA=P1^1;
+  15          sbit ENB=P1^2;
+  16          sbit EN1=P1^6;
+  17          sbit EN2=P1^5;
+  18          sbit EN3=P1^4;
+  19          sbit EN4=P1^7;
+  20          
+  21          
+  22          sbit Trig=P2^5;      //控制端 
+  23          sbit Echo=P2^4;    //接收端
+  24          
+  25          
+  26          unsigned char Counter,Compare;  //计数值和比较值，用于输出PWM
+  27          
+  28          
+  29          /****************主函数****************/
+  30           void main()
+  31           {
+  32   1        unsigned int time,distance;
+  33   1        
+  34   1      
+  35   1        LCD_Init();  
+  36   1        Trig=0;          //控制端 
+  37   1        Echo=0;          //接收端  
+  38   1        time_init();      //初始化定时器
+  39   1        run();
+  40   1         
+  41   1         while(1)
+  42   1        {
+  43   2          Trig=1;             //发送回音
+  44   2          Delay12us();         // 
+  45   2          Trig=0;             //结束发送
+  46   2        
+  47   2          while(Echo==0);         
+  48   2          TR0=1;      //启动T0中断
+  49   2          while(Echo);
+  50   2          TR0=0;       //关闭T0中断
+  51   2          time=TH0*256+TL0;
+  52   2          distance=(int)(time*0.017);       //计算路程 单位为cm
+  53   2          TH0=0;                //清零
+  54   2          TL0=0;
+C51 COMPILER V9.54   MAIN                                                                  12/24/2021 22:20:47 PAGE 2   
+
+  55   2          if(distance<=10)
+  56   2          {
+  57   3            stop();
+  58   3            Delay(1000);
+  59   3            back();
+  60   3          }
+  61   2          
+  62   2        }
+  63   1       }
+  64           
+  65           
+  66           
+  67           /***************中断**********/
+  68          void timer0()interrupt 1    //中断程序   T0中断，中断号为1 
+  69          {                                             //初始化赋值 重新计数 超声波模块用 计算时�
+             -��
+  70   1      TH0 = 0;
+  71   1      TL0 = 0; 
+  72   1      } 
+  73          void Timer1() interrupt 3  //PWM
+  74          {
+  75   1        TL1 = 0x9C;   //设置定时初值
+  76   1        TH1 = 0xFF;   //设置定时初值
+  77   1        Counter++;
+  78   1        Counter%=100; //计数值变化范围限制在0~99
+  79   1        if(Counter<Compare) //计数值小于比较值
+  80   1        {
+  81   2          ENA=1;
+  82   2          ENB=1;//输出1
+  83   2        }
+  84   1        else        //计数值大于比较值
+  85   1        {
+  86   2          ENB=0;
+  87   2          ENA=0;    //输出0
+  88   2        }
+  89   1      }
+  90          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    150    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      2       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

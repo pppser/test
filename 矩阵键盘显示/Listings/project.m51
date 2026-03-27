@@ -1,0 +1,252 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        10/21/2021  14:10:32  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\main.obj, .\Objects\Delay.obj, .\Objects\Nixie.obj, .\Objec
+>> ts\MatrixKey.obj TO .\Objects\project PRINT (.\Listings\project.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\main.obj (MAIN)
+  .\Objects\Delay.obj (DELAY)
+  .\Objects\Nixie.obj (NIXIE)
+  .\Objects\MatrixKey.obj (MATRIXKEY)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?COPY)
+
+
+LINK MAP OF MODULE:  .\Objects\project (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0011H     UNIT         _DATA_GROUP_
+            IDATA   0019H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0186H     UNIT         ?PR?MATRIXKEY?MATRIXKEY
+            CODE    0189H     00F6H     UNIT         ?C?LIB_CODE
+            CODE    027FH     0088H     UNIT         ?PR?_NIXIE?NIXIE
+            CODE    0307H     0018H     UNIT         ?PR?_DELAY?DELAY
+            CODE    031FH     0017H     UNIT         ?PR?MAIN?MAIN
+            CODE    0336H     000CH     UNIT         ?C_C51STARTUP
+            CODE    0342H     000AH     UNIT         ?CO?NIXIE
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\project (?C_STARTUP)
+
+
+SEGMENT                           DATA_GROUP 
+  +--> CALLED SEGMENT           START    LENGTH
+-----------------------------------------------
+?C_C51STARTUP                   -----    -----
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN                   0008H    0002H
+  +--> ?PR?MATRIXKEY?MATRIXKEY
+  +--> ?PR?_NIXIE?NIXIE
+
+?PR?MATRIXKEY?MATRIXKEY         000AH    0001H
+  +--> ?PR?_DELAY?DELAY
+
+?PR?_DELAY?DELAY                0017H    0002H
+
+BL51 BANKED LINKER/LOCATER V6.22                                                      10/21/2021  14:10:32  PAGE 2
+
+
+?PR?_NIXIE?NIXIE                000AH    000DH
+  +--> ?CO?NIXIE
+  +--> ?PR?_DELAY?DELAY
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\project (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:0336H         SEGMENT       ?C_C51STARTUP
+  I:0019H         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:0339H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:0336H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:0336H         LINE#         133
+  C:0338H         LINE#         134
+  C:0339H         LINE#         135
+  C:033AH         LINE#         136
+  C:033CH         LINE#         185
+  C:033FH         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:031FH         PUBLIC        main
+  -------         PROC          MAIN
+  -------         DO            
+  D:0008H         SYMBOL        KeyNum
+  D:0009H         SYMBOL        tem
+  -------         ENDDO         
+  C:031FH         LINE#         6
+  C:031FH         LINE#         7
+  C:031FH         LINE#         8
+  C:031FH         LINE#         9
+BL51 BANKED LINKER/LOCATER V6.22                                                      10/21/2021  14:10:32  PAGE 3
+
+
+  C:031FH         LINE#         10
+  C:0324H         LINE#         13
+  C:0328H         LINE#         14
+  C:0328H         LINE#         15
+  C:032AH         LINE#         16
+  C:032AH         LINE#         17
+  C:0334H         LINE#         18
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        DELAY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:0307H         PUBLIC        _Delay
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        x
+  -------         DO            
+  D:0017H         SYMBOL        i
+  D:0018H         SYMBOL        j
+  -------         ENDDO         
+  C:0307H         LINE#         1
+  C:0307H         LINE#         2
+  C:0307H         LINE#         3
+  C:030BH         LINE#         4
+  C:030BH         LINE#         7
+  C:030EH         LINE#         8
+  C:0311H         LINE#         10
+  C:0311H         LINE#         11
+  C:0314H         LINE#         12
+  C:0317H         LINE#         13
+  C:031CH         LINE#         14
+  C:031EH         LINE#         16
+  -------         ENDPROC       _DELAY
+  -------         ENDMOD        DELAY
+
+  -------         MODULE        NIXIE
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:027FH         PUBLIC        _Nixie
+  D:0080H         PUBLIC        P0
+  B:00A0H.2       PUBLIC        P2_2
+  B:00A0H.3       PUBLIC        P2_3
+  B:00A0H.4       PUBLIC        P2_4
+  C:0342H         SYMBOL        _?ix1000
+  -------         PROC          _NIXIE
+  D:000AH         SYMBOL        Location
+  D:000BH         SYMBOL        Number
+  -------         DO            
+  D:000DH         SYMBOL        NixieTable
+  -------         ENDDO         
+  C:027FH         LINE#         3
+  C:0285H         LINE#         4
+  C:0285H         LINE#         5
+  C:0298H         LINE#         6
+  C:02C6H         LINE#         7
+  C:02C6H         LINE#         8
+  C:02CAH         LINE#         9
+  C:02CEH         LINE#         10
+  C:02D2H         LINE#         11
+BL51 BANKED LINKER/LOCATER V6.22                                                      10/21/2021  14:10:32  PAGE 4
+
+
+  C:02D6H         LINE#         12
+  C:02DEH         LINE#         13
+  C:02E6H         LINE#         14
+  C:02EEH         LINE#         15
+  C:02F4H         LINE#         16
+  C:02F4H         LINE#         17
+  C:02FCH         LINE#         18
+  C:0303H         LINE#         19
+  C:0306H         LINE#         20
+  -------         ENDPROC       _NIXIE
+  -------         ENDMOD        NIXIE
+
+  -------         MODULE        MATRIXKEY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  B:0090H.0       PUBLIC        P1_0
+  B:0090H.1       PUBLIC        P1_1
+  B:0090H.2       PUBLIC        P1_2
+  B:0090H.3       PUBLIC        P1_3
+  B:0090H.4       PUBLIC        P1_4
+  B:0090H.5       PUBLIC        P1_5
+  B:0090H.6       PUBLIC        P1_6
+  B:0090H.7       PUBLIC        P1_7
+  C:0003H         PUBLIC        MatrixKey
+  -------         PROC          MATRIXKEY
+  -------         DO            
+  D:000AH         SYMBOL        KeyNum
+  -------         ENDDO         
+  C:0003H         LINE#         3
+  C:0003H         LINE#         4
+  C:0003H         LINE#         5
+  C:0006H         LINE#         6
+  C:0009H         LINE#         7
+  C:000BH         LINE#         8
+  C:0021H         LINE#         9
+  C:0038H         LINE#         10
+  C:004FH         LINE#         11
+  C:0066H         LINE#         12
+  C:0069H         LINE#         13
+  C:006BH         LINE#         14
+  C:0082H         LINE#         15
+  C:0099H         LINE#         16
+  C:00B0H         LINE#         17
+  C:00C7H         LINE#         18
+  C:00CAH         LINE#         19
+  C:00CCH         LINE#         20
+  C:00E3H         LINE#         21
+  C:00FAH         LINE#         22
+  C:0111H         LINE#         23
+  C:0128H         LINE#         24
+  C:012BH         LINE#         25
+  C:012DH         LINE#         26
+  C:0144H         LINE#         27
+  C:015BH         LINE#         28
+  C:0172H         LINE#         29
+  C:0188H         LINE#         30
+  -------         ENDPROC       MATRIXKEY
+BL51 BANKED LINKER/LOCATER V6.22                                                      10/21/2021  14:10:32  PAGE 5
+
+
+  -------         ENDMOD        MATRIXKEY
+
+  -------         MODULE        ?C?COPY
+  C:0259H         PUBLIC        ?C?COPY
+  -------         ENDMOD        ?C?COPY
+
+Program Size: data=26.0 xdata=0 code=844
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

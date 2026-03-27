@@ -1,0 +1,5 @@
+".\Objects\STARTUP.obj",
+".\Objects\Delay.obj",
+".\Objects\main.obj" 
+TO ".\Objects\kE" 
+PRINT(".\Listings\kE.m51") RAMSIZE(256) 
